@@ -1,5 +1,5 @@
 import { Box, IconButton, Slider, Tooltip, Typography } from '@mui/material';
-import { AnimatePresence, motion } from 'framer-motion';
+import { AnimatePresence, motion, useDragControls } from 'framer-motion';
 import { useEffect, useRef } from 'react';
 import PlayArrowIcon from '@mui/icons-material/PlayArrow';
 import PauseIcon from '@mui/icons-material/Pause';
@@ -229,6 +229,8 @@ const Player = () => {
   const s = usePlayer();
   const track = tracks[s.index];
   const { open, setOpen } = s;
+  const drag = useDragControls();
+  const isPhone = () => window.matchMedia('(max-width: 599.95px)').matches;
 
   useEffect(() => {
     if (!open) return;
@@ -248,6 +250,29 @@ const Player = () => {
   };
 
   return (
+    <>
+    {/* phones: dim the page behind the sheet; tapping it closes the player */}
+    <AnimatePresence>
+      {open && (
+        <Box
+          key="backdrop"
+          component={motion.div}
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          onClick={() => setOpen(false)}
+          aria-hidden
+          sx={{
+            display: { xs: 'block', sm: 'none' },
+            position: 'fixed',
+            inset: 0,
+            zIndex: 1299,
+            bgcolor: 'rgba(5,5,5,0.6)',
+            backdropFilter: 'blur(3px)',
+          }}
+        />
+      )}
+    </AnimatePresence>
     <AnimatePresence initial={false} mode="wait">
       {!s.open ? (
         /* ---------------------------------------------------------- dock */
@@ -367,19 +392,33 @@ const Player = () => {
           component={motion.div}
           initial={{ opacity: 0, y: 40, scale: 0.97 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
-          exit={{ opacity: 0, y: 40, scale: 0.97 }}
+          exit={{ opacity: 0, y: 80, scale: 0.97 }}
           transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+          // phones: swipe the sheet down to close it (started from the header only,
+          // so scrolling the track list still scrolls)
+          drag="y"
+          dragListener={false}
+          dragControls={drag}
+          dragConstraints={{ top: 0, bottom: 0 }}
+          dragElastic={{ top: 0, bottom: 0.7 }}
+          onDragEnd={(_: unknown, info: { offset: { y: number }; velocity: { y: number } }) => {
+            if (info.offset.y > 90 || info.velocity.y > 500) setOpen(false);
+          }}
           sx={{
             ...shell,
             bottom: { xs: 0, sm: 20 },
             right: { xs: 0, sm: 20 },
             left: { xs: 0, sm: 'auto' },
             width: { sm: 380 },
-            maxHeight: { xs: '92vh', sm: 'calc(100vh - 88px)' },
+            maxHeight: { xs: '80vh', sm: 'calc(100vh - 88px)' },
+            '@supports (height: 100dvh)': { maxHeight: { xs: '86dvh', sm: 'calc(100dvh - 88px)' } },
             borderRadius: { xs: '18px 18px 0 0', sm: '18px' },
             display: 'flex',
             flexDirection: 'column',
-            overflow: 'hidden',
+            // phones: the whole sheet scrolls under a sticky header; desktop: only the queue does
+            overflowX: 'hidden',
+            overflowY: { xs: 'auto', sm: 'hidden' },
+            overscrollBehavior: 'contain',
             transformOrigin: 'bottom right',
           }}
         >
@@ -421,8 +460,40 @@ const Player = () => {
             </AnimatePresence>
           </Box>
 
-          {/* header */}
-          <Box sx={{ position: 'relative', display: 'flex', alignItems: 'center', px: 2, pt: 1.5, pb: 0.5 }}>
+          {/* header: also the drag handle on phones */}
+          <Box
+            onPointerDown={(e: React.PointerEvent) => {
+              if (isPhone()) drag.start(e);
+            }}
+            sx={{
+              position: { xs: 'sticky', sm: 'relative' },
+              top: 0,
+              zIndex: 2,
+              display: 'flex',
+              alignItems: 'center',
+              px: 2,
+              pt: { xs: 2.25, sm: 1.5 },
+              pb: 0.5,
+              bgcolor: { xs: 'rgba(13,13,13,0.75)', sm: 'transparent' },
+              backdropFilter: { xs: 'blur(12px)', sm: 'none' },
+              touchAction: { xs: 'none', sm: 'auto' },
+              cursor: { xs: 'grab', sm: 'default' },
+            }}
+          >
+            <Box
+              aria-hidden
+              sx={{
+                display: { xs: 'block', sm: 'none' },
+                position: 'absolute',
+                top: 8,
+                left: '50%',
+                transform: 'translateX(-50%)',
+                width: 40,
+                height: 4,
+                borderRadius: 2,
+                bgcolor: '#3a3a3a',
+              }}
+            />
             <Typography sx={{ fontFamily: MONO, fontSize: '0.6rem', letterSpacing: '0.2em', color: '#888', flex: 1 }}>
               {s.isPlaying ? 'NOW PLAYING' : 'MY SOUNDTRACK'}
               <Box component="span" sx={{ color: '#444' }}>
@@ -444,7 +515,13 @@ const Player = () => {
             <IconButton
               onClick={() => s.setOpen(false)}
               aria-label="Minimize player"
-              sx={{ color: '#777', p: 0.75, '&:hover': { color: '#e0e0e0' } }}
+              sx={{
+                color: { xs: '#ccc', sm: '#777' },
+                p: { xs: 1, sm: 0.75 },
+                bgcolor: { xs: 'rgba(255,255,255,0.06)', sm: 'transparent' },
+                ml: { xs: 0.5, sm: 0 },
+                '&:hover': { color: '#e0e0e0' },
+              }}
             >
               <KeyboardArrowDownIcon fontSize="small" />
             </IconButton>
@@ -567,7 +644,15 @@ const Player = () => {
           </Box>
 
           {/* queue: the only part that scrolls */}
-          <Box sx={{ position: 'relative', overflowY: 'auto', overscrollBehavior: 'contain', flex: 1, minHeight: 0 }}>
+          <Box
+            sx={{
+              position: 'relative',
+              overflowY: { xs: 'visible', sm: 'auto' },
+              overscrollBehavior: 'contain',
+              flex: { xs: 'none', sm: 1 },
+              minHeight: 0,
+            }}
+          >
             <Box sx={{ mt: 1.5, borderTop: '1px solid #1a1a1a' }}>
               <Typography sx={{ fontFamily: MONO, fontSize: '0.6rem', letterSpacing: '0.2em', color: '#555', px: 2.5, pt: 1.5, pb: 0.75 }}>
                 UP NEXT
@@ -662,6 +747,7 @@ const Player = () => {
         </Box>
       )}
     </AnimatePresence>
+    </>
   );
 };
 
