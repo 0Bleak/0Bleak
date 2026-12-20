@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=500&size=22&duration=3500&pause=1200&color=C4C4C4&center=true&vCenter=true&width=460&lines=hi%2C+i'm+openingnoir;systems+engineer;networks+%C2%B7+backends+%C2%B7+low-level" alt="hi, i'm openingnoir" />
+<img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=500&size=22&duration=3500&pause=1200&color=C4C4C4&center=true&vCenter=true&width=460&lines=hi%2C+i'm+0bleak;systems+engineer;networks+%C2%B7+backends+%C2%B7+low-level" alt="hi, i'm 0bleak" />
 
 <sub>somewhere between the kernel and the antenna</sub>
 
@@ -30,7 +30,7 @@ mohammed tamimi ~ systems engineer
 
 <br/><br/>
 
-<a href="https://openingnoir.github.io/OpeningNoir/"><img src="https://img.shields.io/badge/portfolio-%E2%86%97-111111?style=flat-square&labelColor=0a0a0a&color=111111" /></a>
+<a href="https://0bleak.github.io/0Bleak/"><img src="https://img.shields.io/badge/portfolio-%E2%86%97-111111?style=flat-square&labelColor=0a0a0a&color=111111" /></a>
 <a href="https://www.linkedin.com/in/tamimi-mohammed-b73b22255/"><img src="https://img.shields.io/badge/linkedin-%E2%86%97-111111?style=flat-square&labelColor=0a0a0a&color=111111" /></a>
 <a href="mailto:mr.tamimi.mohammed@gmail.com"><img src="https://img.shields.io/badge/mail-%E2%86%97-111111?style=flat-square&labelColor=0a0a0a&color=111111" /></a>
 

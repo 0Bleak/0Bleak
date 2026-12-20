@@ -73,11 +73,44 @@ const publications = [
             {experiences.map((exp, index) => (
               <motion.div
                 key={index}
-                initial={{ opacity: 0, y: 15 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: index * 0.15 }}
+                initial={{ opacity: 0, y: 24 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: '-60px' }}
+                transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
               >
-                <Box sx={{ borderLeft: '1px solid #222', pl: 3 }}>
+                <Box sx={{ borderLeft: '1px solid #1c1c1c', pl: 3, position: 'relative' }}>
+                  {/* bronze timeline that draws itself as the entry scrolls in */}
+                  <Box
+                    component={motion.span}
+                    aria-hidden
+                    initial={{ scaleY: 0 }}
+                    whileInView={{ scaleY: 1 }}
+                    viewport={{ once: true, margin: '-60px' }}
+                    transition={{ duration: 1.2, ease: [0.22, 1, 0.36, 1], delay: 0.1 }}
+                    sx={{
+                      position: 'absolute',
+                      left: -1,
+                      top: 0,
+                      bottom: 0,
+                      width: '1px',
+                      transformOrigin: 'top',
+                      background: 'linear-gradient(180deg, #8b7355, rgba(139,115,85,0.15))',
+                    }}
+                  />
+                  <Box
+                    aria-hidden
+                    sx={{
+                      position: 'absolute',
+                      left: -4,
+                      top: 6,
+                      width: 7,
+                      height: 7,
+                      borderRadius: '50%',
+                      bgcolor: '#0a0a0a',
+                      border: '1px solid #8b7355',
+                      boxShadow: index === 0 ? '0 0 0 4px rgba(139,115,85,0.15)' : 'none',
+                    }}
+                  />
                   <Typography variant="overline" sx={{ color: '#444', display: 'block', mb: 0.5 }}>
                     {exp.period}
                   </Typography>
@@ -136,7 +169,15 @@ const publications = [
           </Typography>
 
           {publications.map((pub, index) => (
-            <Box key={index} sx={{ borderLeft: '1px solid #222', pl: 3 }}>
+            <Box
+              key={index}
+              component={motion.div}
+              initial={{ opacity: 0, y: 24 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: '-60px' }}
+              transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+              sx={{ borderLeft: '1px solid #8b7355', pl: 3 }}
+            >
               <Typography variant="h3" sx={{ mb: 0.5 }}>
                 {pub.title}
               </Typography>

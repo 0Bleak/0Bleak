@@ -49,18 +49,40 @@ const projects: { title: string; desc: string; tech: string[]; category: string;
             {projects.map((project, index) => (
               <motion.div
                 key={index}
-                initial={{ opacity: 0, y: 15 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: index * 0.08 }}
+                initial={{ opacity: 0, y: 24 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: '-40px' }}
+                transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1], delay: (index % 2) * 0.06 }}
               >
                 <Box
+                  onPointerMove={(e: React.PointerEvent<HTMLDivElement>) => {
+                    const r = e.currentTarget.getBoundingClientRect();
+                    e.currentTarget.style.setProperty('--mx', `${e.clientX - r.left}px`);
+                    e.currentTarget.style.setProperty('--my', `${e.clientY - r.top}px`);
+                  }}
                   sx={{
                     p: 3,
-                    bgcolor: '#111',
+                    position: 'relative',
+                    overflow: 'hidden',
+                    bgcolor: '#101010',
                     border: '1px solid #1a1a1a',
                     borderRadius: 1,
-                    transition: 'border-color 0.2s ease',
-                    '&:hover': { borderColor: '#333' },
+                    transition: 'border-color 0.3s ease, transform 0.3s ease',
+                    // a torch of bronze light that follows the cursor
+                    '&::before': {
+                      content: '""',
+                      position: 'absolute',
+                      inset: 0,
+                      pointerEvents: 'none',
+                      background:
+                        'radial-gradient(380px circle at var(--mx, 50%) var(--my, 50%), rgba(139,115,85,0.13), transparent 60%)',
+                      opacity: 0,
+                      transition: 'opacity 0.3s ease',
+                    },
+                    '& > *': { position: 'relative' },
+                    '&:hover': { borderColor: 'rgba(139,115,85,0.45)', transform: 'translateY(-2px)' },
+                    '&:hover::before': { opacity: 1 },
+                    '&:hover .MuiChip-root': { color: '#888', borderColor: '#262626' },
                   }}
                 >
                   <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'start', mb: 1 }}>
@@ -100,6 +122,7 @@ const projects: { title: string; desc: string; tech: string[]; category: string;
                           color: '#555',
                           border: '1px solid #1a1a1a',
                           height: 22,
+                          transition: 'color 0.3s ease, border-color 0.3s ease',
                         }}
                       />
                     ))}

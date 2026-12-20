@@ -1,23 +1,39 @@
 import { Box, Container, Typography, Button } from '@mui/material';
 import { motion } from 'framer-motion';
-import { useNavigate } from 'react-router-dom';
+import { Link as RouterLink } from 'react-router-dom';
 import ArrowForwardIcon from '@mui/icons-material/ArrowForward';
-import Logo from '../components/Logo';
+import Portrait from '../components/Portrait';
+import Typewriter from '../components/Typewriter';
+
+const PHRASES = [
+  'systems engineer',
+  'networks · backends · low-level',
+  '5g / o-ran on real radios',
+  'probably listening to opeth',
+];
 
 const Home = () => {
-  const navigate = useNavigate();
-
   return (
     <Box
       sx={{
-        minHeight: 'calc(100vh - 48px)',
+        minHeight: { xs: 'calc(100svh - 86px)', sm: 'calc(100vh - 48px)' },
         display: 'flex',
         alignItems: 'center',
         position: 'relative',
         overflow: 'hidden',
       }}
     >
-      <Container maxWidth="md">
+      <Portrait />
+      <Container
+        maxWidth="md"
+        sx={{
+          position: 'relative',
+          zIndex: 1,
+          pointerEvents: 'none',
+          '& a, & button': { pointerEvents: 'auto' },
+          '& p, & span': { textShadow: '0 1px 12px rgba(10,10,10,0.9)' },
+        }}
+      >
         <Box
           sx={{
             display: 'flex',
@@ -38,7 +54,8 @@ const Home = () => {
                 display: 'flex',
                 alignItems: 'center',
                 gap: 1.5,
-                color: '#555',
+                color: { xs: '#888', md: '#777' },
+                minHeight: '2.66em',
                 '&::before': {
                   content: '""',
                   width: 24,
@@ -47,9 +64,11 @@ const Home = () => {
                 },
               }}
             >
-              Systems engineer
+              <span>
+                0bleak · <Typewriter phrases={PHRASES} />
+              </span>
             </Typography>
-            <Typography variant="h1" sx={{ mb: 2 }}>
+            <Typography variant="h1" sx={{ mb: 2, textShadow: '0 2px 30px rgba(10,10,10,0.8)' }}>
               Mohammed Tamimi
             </Typography>
             <Typography
@@ -63,7 +82,8 @@ const Home = () => {
                 variant="contained"
                 size="small"
                 endIcon={<ArrowForwardIcon sx={{ fontSize: '0.9rem !important' }} />}
-                onClick={() => navigate('/projects')}
+                component={RouterLink}
+                to="/projects"
                 sx={{
                   bgcolor: '#e0e0e0',
                   color: '#0a0a0a',
@@ -77,10 +97,12 @@ const Home = () => {
               <Button
                 variant="outlined"
                 size="small"
-                onClick={() => navigate('/contact')}
+                component={RouterLink}
+                to="/contact"
                 sx={{
                   borderColor: '#333',
                   color: '#888',
+                  bgcolor: 'rgba(10,10,10,0.6)',
                   '&:hover': { borderColor: '#8b7355', color: '#ccc', bgcolor: 'transparent' },
                 }}
               >
@@ -89,28 +111,6 @@ const Home = () => {
             </Box>
           </motion.div>
 
-          <Box
-            component={motion.div}
-            initial={{ opacity: 0, scale: 0.9 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 1.2, delay: 0.2 }}
-            aria-hidden
-            sx={{
-              display: { xs: 'none', md: 'block' },
-              position: 'relative',
-              flexShrink: 0,
-              '&::before': {
-                content: '""',
-                position: 'absolute',
-                inset: '-40%',
-                background:
-                  'radial-gradient(circle, rgba(139, 115, 85, 0.14) 0%, rgba(139, 115, 85, 0) 60%)',
-                pointerEvents: 'none',
-              },
-            }}
-          >
-            <Logo size={200} animated />
-          </Box>
         </Box>
       </Container>
     </Box>

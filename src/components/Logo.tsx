@@ -9,7 +9,7 @@ interface LogoProps {
 }
 
 /**
- * OpeningNoir mark: an open ring (the "opening") around a bronze core (the "noir").
+ * 0Bleak mark: an open ring around a bronze core.
  * Same geometry as public/favicon.svg.
  */
 const Logo = ({ size = 24, animated = false, tile = false }: LogoProps) => (
@@ -17,7 +17,7 @@ const Logo = ({ size = 24, animated = false, tile = false }: LogoProps) => (
     component="svg"
     viewBox="0 0 64 64"
     role="img"
-    aria-label="OpeningNoir logo"
+    aria-label="0Bleak logo"
     sx={{
       width: size,
       height: size,
@@ -33,7 +33,9 @@ const Logo = ({ size = 24, animated = false, tile = false }: LogoProps) => (
       '& .core': {
         transformBox: 'view-box',
         transformOrigin: '32px 32px',
-        ...(animated && { animation: 'on-breathe 4s ease-in-out infinite' }),
+        ...(animated
+          ? { animation: 'on-breathe 4s ease-in-out infinite' }
+          : { transform: 'scale(calc(1 + var(--beat, 0) * 0.45))' }),
       },
       '@keyframes on-spin': { to: { transform: 'rotate(360deg)' } },
       '@keyframes on-breathe': {

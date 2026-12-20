@@ -5,6 +5,8 @@ import PhoneIcon from '@mui/icons-material/Phone';
 import LocationOnIcon from '@mui/icons-material/LocationOn';
 import LinkedInIcon from '@mui/icons-material/LinkedIn';
 import GitHubIcon from '@mui/icons-material/GitHub';
+import SpotifyIcon from '../components/SpotifyIcon';
+import { SPOTIFY_PROFILE } from '../music/tracks';
 
 const Contact = () => {
   const info = [
@@ -15,7 +17,8 @@ const Contact = () => {
 
   const socials = [
     { label: 'LinkedIn', icon: <LinkedInIcon />, href: 'https://www.linkedin.com/in/tamimi-mohammed-b73b22255/' },
-    { label: 'GitHub', icon: <GitHubIcon />, href: 'https://github.com/OpeningNoir' },
+    { label: 'GitHub', icon: <GitHubIcon />, href: 'https://github.com/0Bleak' },
+    { label: 'Spotify', icon: <SpotifyIcon />, href: SPOTIFY_PROFILE },
   ];
 
   return (

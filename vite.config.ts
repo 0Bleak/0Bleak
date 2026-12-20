@@ -3,7 +3,7 @@ import react from '@vitejs/plugin-react'
 
 export default defineConfig({
   plugins: [react()],
-  base: '/OpeningNoir/',
+  base: '/0Bleak/',
   build: {
     outDir: 'dist'  // Change back to dist
   }
